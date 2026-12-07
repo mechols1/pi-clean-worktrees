@@ -247,15 +247,19 @@ export default function (pi: ExtensionAPI) {
 				const age = w.lastCommitDays !== null ? `, last commit ${w.lastCommitDays}d ago` : "";
 				return `- ${w.path} (${branch}${age})`;
 			});
-			const body = [
+			const bodyLines = [
 				`${removable.length} of ${worktrees.length} worktree(s) are stale and fully merged:`,
 				"",
 				...lines,
-				"",
-				`Keeping ${kept.length}: dirty, unmerged, recent, detached, or on the default branch.`,
-				"",
-				"Remove the stale ones?",
-			].join("\n");
+			];
+			if (kept.length > 0) {
+				bodyLines.push(
+					"",
+					`Keeping ${kept.length}: dirty, unmerged, recent, detached, or on the default branch.`,
+				);
+			}
+			bodyLines.push("", "Remove the stale ones?");
+			const body = bodyLines.join("\n");
 
 			const confirmed = await ctx.ui.confirm(`Remove ${removable.length} stale worktree(s)?`, body);
 			if (!confirmed) {
