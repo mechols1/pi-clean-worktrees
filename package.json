@@ -3,6 +3,8 @@
 	"version": "0.1.0",
 	"description": "Slash command to review and remove stale git worktrees",
 	"keywords": ["pi-package"],
+	"license": "MIT",
+	"repository": "mechols1/pi-clean-worktrees",
 	"type": "module",
 	"main": "extensions/clean-worktrees.ts",
 	"peerDependencies": {

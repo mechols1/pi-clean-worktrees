@@ -25,16 +25,14 @@ Deletion uses plain `git worktree remove`, never `--force`.
 
 ## Install
 
-From this directory:
-
 ```bash
-pi install .
+pi install npm:pi-clean-worktrees
 ```
 
 Or try it once without installing:
 
 ```bash
-pi -e .
+pi -e npm:pi-clean-worktrees
 ```
 
 ## Usage
