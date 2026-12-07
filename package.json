@@ -1,0 +1,11 @@
+{
+	"name": "pi-clean-worktrees",
+	"version": "0.1.0",
+	"description": "Slash command to review and remove stale git worktrees",
+	"keywords": ["pi-package"],
+	"type": "module",
+	"main": "extensions/clean-worktrees.ts",
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	}
+}
